@@ -5,6 +5,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
+def callback(input):
+    pass
+
 # This function creates a 2D Gaussian kernel.
 # size = the width and height of the kernel.
 # sigma = controls how spread out the Gaussian values are.
@@ -48,7 +51,7 @@ def gaussianFiltering():
 
     # Calls our function to create a 51x51 Gaussian kernel.
     # Sigma is 10, which controls how spread out the values are.
-    kernel = gaussianKernel(n, 10)
+    kernel = gaussianKernel(n, 2)
 
     # Displays the 2D kernel as an image.
     # viridis controls the colors used to show the values.
@@ -82,6 +85,23 @@ def gaussianFiltering():
 
     # Displays both graphs on the screen.
     plt.show()
+    winName='gaus Filter'
+    cv.namedWindow(winName)
+    cv.createTrackbar('sigma',winName,1,20,callback)
+    scale = 0.5
+    height,width=img.shape[:2]
+    width=int(width*scale)  
+    height=int(height*scale)
+    img=cv.resize(img,(width,height))
+
+    while True:
+        if cv.waitKey(1)==ord('q'):
+            break
+    sigma=cv.getTrackbarPos('sigma',winName)
+    imgfilter=cv.GaussianBlur(img,(n,n),sigma)
+    cv.imshow(winName,imgfilter)
+
+cv.destroyAllWindows()
 
 
 # Calls the function so the code can run.
