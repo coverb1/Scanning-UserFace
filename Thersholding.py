@@ -47,8 +47,8 @@ def thursholdinng():
     plt.imshow(imgGray,cmap='gray')
 
     for i in range(len(thresOpt)):
-        plt.subplot(2,3,2+1)
-        imgThres=cv.threshold(imgGray,70,255,thresOpt[i])
+        plt.subplot(2,3,i+2)
+        ret,imgThres=cv.threshold(imgGray,70,255,thresOpt[i])
 
         plt.imshow(imgThres,cmap='gray')
         plt.title(thresNames[i])
